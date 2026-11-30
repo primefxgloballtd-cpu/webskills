@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   PrimeFX Robot design tokens
+   Palette extracted from the PrimeFX brand (logo gradient #C879FD → #7C1DBC,
+   primary violet #7D26B6, deep #140524, soft grey #D2D0D9).
+   ────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces — near-black with a violet undertone */
+  --color-bg: #060409;
+  --color-surface-1: #0b0812;
+  --color-surface-2: #100c18;
+  --color-surface-3: #16111f;
+  --color-surface-4: #1e1729;
+
+  /* Text — every value here passes WCAG AA (4.5:1) on --color-bg */
+  --color-fg: #f5f3f8;
+  --color-fg-muted: #d2d0d9;
+  --color-fg-subtle: #a39dad;
+  --color-fg-faint: #8c8597;
+
+  /* Hairlines */
+  --color-line: rgb(210 208 217 / 0.08);
+  --color-line-strong: rgb(210 208 217 / 0.15);
+  --color-line-brand: rgb(200 121 253 / 0.3);
+
+  /* Brand violet scale */
+  --color-brand-50: #f8f0ff;
+  --color-brand-100: #efdeff;
+  --color-brand-200: #dbb6ff;
+  --color-brand-300: #c879fd;
+  --color-brand-400: #b45eff;
+  --color-brand-500: #a24bdc;
+  --color-brand-600: #7d26b6;
+  --color-brand-700: #651d95;
+  --color-brand-800: #4b166e;
+  --color-brand-900: #2a0c40;
+  --color-brand-950: #140524;
+
+  /* Market semantics */
+  --color-up: #3dd6a3;
+  --color-down: #ff5e7e;
+  --color-warn: #f6b960;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-pulse-dot: pulse-dot 2.4s var(--ease-in-out-quart) infinite;
+  --animate-caret: caret 1.1s steps(1) infinite;
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-sweep: sweep 3.6s var(--ease-in-out-quart) infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.82); }
+  }
+  @keyframes caret {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-10%); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(110%); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Keyframes used by Radix-driven components (accordion, sheets) */
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.82); }
+}
+@keyframes progress-fill {
+  0% { transform: scaleX(0); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes dial {
+  to { transform: rotate(360deg); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -16; }
+}
+@keyframes drift-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sheet-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes sheet-in-top { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes sheet-out-top { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-fg-muted);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(200 121 253 / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-300);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  /* Subtle, on-brand scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(210 208 217 / 0.18) transparent;
+  }
+}
+
+/* ── Typography utilities ─────────────────────────────────────────────── */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 5.6vw, 5.85rem);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+  color: var(--color-fg);
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  color: var(--color-fg);
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-fg);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-200);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility lede {
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--color-fg-subtle);
+}
+
+/* ── Decorative utilities ─────────────────────────────────────────────── */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(210 208 217 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(210 208 217 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgb(210 208 217 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(210 208 217 / 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, #f5f3f8 0%, #dbb6ff 38%, #c879fd 62%, #a24bdc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility panel {
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+@utility panel-raised {
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+    0 30px 80px -40px rgb(0 0 0 / 0.9);
+}
+
+/* ── Long-form content (blog, legal, guides) ──────────────────────────── */
+@layer components {
+  .prose-pfx {
+    color: var(--color-fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    max-width: 70ch;
+  }
+  .prose-pfx > * + * { margin-top: 1.15em; }
+  .prose-pfx > :first-child,
+  .prose-pfx > section:first-child > h2:first-child { margin-top: 0; }
+  .prose-pfx h2 {
+    margin-top: 2.4em;
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    scroll-margin-top: 7rem;
+  }
+  .prose-pfx h3 {
+    margin-top: 1.9em;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    scroll-margin-top: 7rem;
+  }
+  .prose-pfx h2 + *, .prose-pfx h3 + * { margin-top: 0.7em; }
+  .prose-pfx strong { color: var(--color-fg); font-weight: 600; }
+  .prose-pfx a { color: var(--color-brand-200); text-decoration: underline; text-decoration-color: rgb(200 121 253 / 0.4); }
+  .prose-pfx a:hover { text-decoration-color: currentColor; }
+  .prose-pfx ul, .prose-pfx ol { padding-left: 1.25em; }
+  .prose-pfx ul { list-style: none; }
+  .prose-pfx ul > li { position: relative; }
+  .prose-pfx ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.05em;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--color-brand-400);
+  }
+  .prose-pfx ol { list-style: decimal; }
+  .prose-pfx ol > li::marker { color: var(--color-brand-300); font-family: var(--font-mono); font-size: 0.85em; }
+  .prose-pfx li + li { margin-top: 0.45em; }
+  .prose-pfx code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--color-brand-100);
+    background: var(--color-surface-3);
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+  .prose-pfx blockquote {
+    border-left: 2px solid var(--color-brand-400);
+    padding-left: 1.1em;
+    color: var(--color-fg);
+  }
+  .prose-pfx table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .prose-pfx th, .prose-pfx td { border-bottom: 1px solid var(--color-line); padding: 0.65em 0.75em; text-align: left; vertical-align: top; }
+  .prose-pfx th { color: var(--color-fg); font-weight: 600; }
+  .prose-pfx hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5em 0; }
+}
+
+/* ── FAQ disclosure (native <details>) ─────────────────────────────────── */
+.faq-item[open] .faq-answer {
+  animation: faq-open 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Scroll-driven reveal (progressive enhancement, no JS) ─────────────── */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+/* ── Page transitions (React <ViewTransition>, client navigations only) ── */
+::view-transition-old(.page-out) {
+  animation: 140ms ease-in both pfx-page-out;
+}
+::view-transition-new(.page-in) {
+  animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both pfx-page-in;
+}
+@keyframes pfx-page-out {
+  to { opacity: 0; }
+}
+@keyframes pfx-page-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ── Accessibility: respect reduced-motion preferences globally ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
