@@ -1,5 +1,7 @@
 # MONEX ALGO — website
 
+![Homepage preview](docs/preview-home.png)
+
 Static, multi-page website for **MONEX ALGO**, a brand of **MONEX GLOBAL LIMITED** (company no. 17630908, England and Wales).
 Plain HTML, CSS and JavaScript: no server, database or framework is needed, so it runs on any Hostinger plan.
 
