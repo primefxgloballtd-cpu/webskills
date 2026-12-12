@@ -1,3 +1,4 @@
 node_modules/
 *.zip
+!monex-algo-hostinger.zip
 .taste-skill/
