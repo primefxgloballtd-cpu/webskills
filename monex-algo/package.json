@@ -1,0 +1,14 @@
+{
+  "name": "monex-algo-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MONEX ALGO static website (MONEX GLOBAL LIMITED). Build with `npm run build`, upload dist/ to Hostinger.",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node tools/serve.js",
+    "images": "node tools/make-images.mjs",
+    "test": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
