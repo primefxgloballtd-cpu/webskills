@@ -1,0 +1,52 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType text/markdown .md
+AddType application/manifest+json .webmanifest
+AddDefaultCharset UTF-8
+
+# One address for each page: no www, no index.html, and no public build pages
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{HTTP_HOST} ^www\.telegram-signalcopier\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^(.*)$ https://telegram-signalcopier.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(?:[a-z0-9-]+/)?index\.html[\s?] [NC]
+  RewriteRule ^([a-z0-9-]+/)?index\.html$ https://telegram-signalcopier.com/$1 [R=301,L]
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} \s/+_not-found [NC]
+  RewriteRule ^_not-found.*$ - [R=404,L]
+</IfModule>
+
+# AI tools that ask for Markdown get the plain-text version of the homepage
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown
+  RewriteRule ^(index\.html)?$ /index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=0, must-revalidate"
+  <FilesMatch "\.(webp|jpg|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Build files have a unique name per version, so they can be kept for a year
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # The plain-text copy belongs to the homepage only, not to the platform pages
+  <If "%{REQUEST_URI} =~ m#^/(index\.(html|md))?$#">
+    Header append Vary "Accept"
+    Header set Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate"
+  </If>
+  # The plain-text copy names the homepage as the original
+  <FilesMatch "^index\.md$">
+    Header append Link "<https://telegram-signalcopier.com/>; rel=canonical"
+  </FilesMatch>
+  # Next.js data files are for the browser, not for search results
+  <FilesMatch "^(index|_not-found|__next.*)\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

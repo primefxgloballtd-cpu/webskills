@@ -1,0 +1,23 @@
+# TelegramFXCopier
+
+> TelegramFXCopier is a Telegram signal copier: software that copies forex and gold (XAUUSD) signals from Telegram channels to MetaTrader 4 or MetaTrader 5 automatically. The user sets the lot size and risk; the copier places entries, stop losses and take profits.
+
+- Platforms: MetaTrader 4 and MetaTrader 5
+- Price: $99 USD, one-time payment, lifetime access
+- License: 3 trading accounts, unlimited signals and Telegram channels
+- Sizing: fixed lots, or a percentage of the account balance
+- Trade management: stop loss, take profit, automatic breakeven, trailing stop
+- Signals: reads several message formats and image signals
+
+The copier runs as an Expert Advisor in MetaTrader on a computer and works while MetaTrader is open and connected. It copies signals from channels the user chooses and is not financial advice. Trading can result in losses.
+
+The demos on the website are simulated and do not connect to a broker. Users stay responsible for their prop firm's rules; no setting guarantees its approval.
+
+## Pages
+
+- [Markdown version](https://telegram-signalcopier.com/index.md): this product in plain text
+- [Home](https://telegram-signalcopier.com/): overview, features, product tour, pricing, support and FAQ
+- [Telegram to MT5](https://telegram-signalcopier.com/telegram-to-mt5/): lot size calculator, hedging and netting accounts, setup, MT5 questions
+- [Telegram to MT4](https://telegram-signalcopier.com/telegram-to-mt4/): practice setup, pending orders, broker symbol names, common MT4 errors
+- [Checkout](https://whop.com/checkout/plan_cs3q8DsvAHClZ): purchase through Whop
+- [Telegram support](https://t.me/CopierSupport24): @CopierSupport24
